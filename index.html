@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chula University Jersey — Pre-Order</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --pink: #F2C4CE;
+    --pink-deep: #D4899A;
+    --brown: #5C3D2E;
+    --brown-light: #8B6355;
+    --brown-pale: #C4A99A;
+    --text: #2A1A14;
+    --text-muted: #8B7355;
+    --border: #E8DDD4;
+    --border-hover: #C4A99A;
+    --accent: #D4899A;
+    --green: #2D7A4F;
+    --green-light: #E8F5EE;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.12em; color: var(--brown); text-transform: uppercase; }
+  .nav-sub { font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; }
+  .nav-actions { display: flex; gap: 1rem; align-items: center; }
+  .nav-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: none; border: 1px solid var(--border); border-radius: 2px;
+    padding: 6px 16px; cursor: pointer; color: var(--text-muted); transition: all 0.2s;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .nav-btn:hover { border-color: var(--brown); color: var(--brown); }
+  .nav-btn.primary { background: var(--brown); color: var(--white); border-color: var(--brown); }
+  .nav-btn.primary:hover { background: var(--brown-light); border-color: var(--brown-light); }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 500px; border-bottom: 1px solid var(--border); }
+  .hero-img { background: var(--pink); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .hero-img img { width: 75%; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(92,61,46,0.15)); animation: floatIn 0.8s ease-out; }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge { position: absolute; top: 1.5rem; left: 1.5rem; background: var(--brown); color: var(--white); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; }
+  .hero-info { padding: 3rem; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; line-height: 1.15; color: var(--brown); margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; }
+  .hero-desc { font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; max-width: 320px; }
+  .hero-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--brown); margin-bottom: 0.25rem; }
+  .hero-price-note { font-size: 11px; color: var(--text-muted); }
+  .divider { width: 40px; height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  .swatch-row { display: flex; gap: 10px; align-items: center; margin-bottom: 0.5rem; }
+  .swatch-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); width: 48px; }
+  .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+  .swatch.pink { background: linear-gradient(135deg, #F9D0D8 50%, #5C3D2E 50%); }
+  .swatch.brown { background: linear-gradient(135deg, #F5EDE8 50%, #5C3D2E 50%); }
+  .swatch.selected, .swatch:hover { border-color: var(--brown); transform: scale(1.1); }
+
+  .section { max-width: 960px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-header { margin-bottom: 2.5rem; }
+  .section-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; color: var(--brown); }
+
+  .order-form { display: flex; flex-direction: column; gap: 0; }
+
+  .form-step { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 1rem; overflow: hidden; background: var(--white); transition: border-color 0.2s; }
+  .form-step:focus-within { border-color: var(--border-hover); }
+
+  .step-header { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--white); }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--cream); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted); flex-shrink: 0; }
+  .step-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); font-weight: 500; }
+  .step-body { padding: 1.25rem; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1/-1; }
+
+  label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    background: var(--cream); border: 1px solid var(--border); border-radius: 3px;
+    padding: 10px 12px; width: 100%; outline: none; transition: border-color 0.2s, background 0.2s; appearance: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--brown-pale); background: var(--white); }
+  input::placeholder, textarea::placeholder { color: var(--brown-pale); }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238B6355' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+  }
+
+  .size-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+  .size-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.05em;
+    width: 44px; height: 36px; border: 1px solid var(--border); border-radius: 3px;
+    background: var(--cream); color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+  }
+  .size-btn:hover { border-color: var(--brown-pale); color: var(--brown); }
+  .size-btn.active { border-color: var(--brown); background: var(--brown); color: var(--white); }
+
+  .color-picker { display: flex; gap: 10px; }
+  .color-opt { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; transition: all 0.15s; background: var(--cream); }
+  .color-opt:hover { border-color: var(--brown-pale); }
+  .color-opt.active { border-color: var(--brown); background: var(--white); }
+  .color-dot { width: 14px; height: 14px; border-radius: 50%; }
+  .color-dot.pink { background: linear-gradient(135deg, #F2C4CE 50%, #5C3D2E 50%); }
+  .color-dot.brown { background: linear-gradient(135deg, #E8D5CC 50%, #5C3D2E 50%); }
+  .color-opt span { font-size: 12px; color: var(--text); }
+
+  /* PAYMENT STEP */
+  .payment-box {
+    background: var(--green-light);
+    border: 1px solid #b2dcc5;
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+    display: none;
+  }
+  .payment-box.show { display: block; }
+  .payment-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--green); margin-bottom: 0.5rem; }
+  .payment-subtitle { font-size: 12px; color: #3A7A5A; margin-bottom: 1.25rem; }
+  .qr-container { display: inline-block; padding: 16px; background: white; border-radius: 8px; border: 1px solid #b2dcc5; margin-bottom: 1rem; }
+  .qr-container img { width: 180px; height: 180px; display: block; }
+  .promptpay-info { font-size: 13px; color: var(--green); font-weight: 500; margin-bottom: 0.25rem; }
+  .promptpay-name { font-size: 12px; color: #3A7A5A; margin-bottom: 1rem; }
+  .promptpay-amount { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--green); font-weight: 400; margin-bottom: 0.5rem; }
+  .payment-note { font-size: 11px; color: #5A8A6A; line-height: 1.6; margin-bottom: 1.25rem; }
+
+  .upload-slip-area {
+    border: 2px dashed #b2dcc5;
+    border-radius: 6px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    margin-bottom: 1rem;
+  }
+  .upload-slip-area:hover { border-color: var(--green); }
+  .upload-slip-area.has-file { border-color: var(--green); border-style: solid; background: var(--green-light); }
+  .upload-slip-area p { font-size: 12px; color: #5A8A6A; }
+  .upload-slip-area strong { font-size: 13px; color: var(--green); }
+  #slipInput { display: none; }
+  #slipPreview { max-width: 140px; max-height: 140px; border-radius: 4px; margin: 0.5rem auto 0; display: none; }
+
+  .confirm-pay-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--green); color: var(--white); border: none; border-radius: 3px;
+    padding: 12px 32px; cursor: pointer; transition: all 0.2s; width: 100%;
+  }
+  .confirm-pay-btn:hover { background: #256040; }
+  .confirm-pay-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .submit-area { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; border-top: 1px solid var(--border); margin-top: 1rem; }
+  .submit-note { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+  .submit-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--brown); color: var(--white); border: none; border-radius: 3px;
+    padding: 14px 40px; cursor: pointer; transition: all 0.2s;
+  }
+  .submit-btn:hover { background: var(--brown-light); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  /* SUCCESS STATE */
+  .success-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(250,247,242,0.95);
+    align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    padding: 2rem;
+  }
+  .success-overlay.show { display: flex; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .success-icon { font-size: 48px; margin-bottom: 1rem; }
+  .success-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--brown); margin-bottom: 0.5rem; }
+  .success-sub { font-size: 13px; color: var(--text-muted); line-height: 1.8; max-width: 360px; margin-bottom: 2rem; }
+  .success-order-id { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--accent); margin-bottom: 1.5rem; }
+  .success-btn { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--brown); color: white; border: none; border-radius: 3px; padding: 12px 28px; cursor: pointer; }
+
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--brown); color: var(--white); font-size: 12px; letter-spacing: 0.08em; padding: 12px 24px; border-radius: 3px; transition: transform 0.3s ease; z-index: 999; pointer-events: none; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #9B3030; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-img { min-height: 260px; }
+    .hero-info { padding: 2rem 1.5rem; }
+    .hero-title { font-size: 32px; }
+    .field-row { grid-template-columns: 1fr; }
+    .submit-area { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .submit-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo">Chula University</div>
+    <div class="nav-sub">Custom Jersey — Pre-Order 2025</div>
+  </div>
+  <div class="nav-actions">
+    <a href="admin.html" class="nav-btn">Admin ↗</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-img">
+    <span class="hero-badge">Pre-Order</span>
+    <img id="heroImg" src="https://i.imgur.com/placeholder.png"
+      onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex'"
+      alt="Chula University Jersey">
+    <div id="heroFallback" style="display:none; flex-direction:column; align-items:center; gap:1rem;">
+      <svg width="120" height="140" viewBox="0 0 120 140" fill="none">
+        <path d="M20 30 L10 50 L30 55 L30 130 L90 130 L90 55 L110 50 L100 30 L80 20 C75 35 45 35 40 20 Z" fill="#F2C4CE" stroke="#5C3D2E" stroke-width="2"/>
+        <path d="M40 20 C45 35 75 35 80 20" fill="none" stroke="#5C3D2E" stroke-width="2"/>
+        <text x="60" y="85" text-anchor="middle" font-family="serif" font-size="11" fill="#5C3D2E" font-style="italic">Chula</text>
+        <text x="60" y="100" text-anchor="middle" font-family="serif" font-size="8" fill="#5C3D2E">university</text>
+        <circle cx="60" cy="115" r="8" fill="#5C3D2E" opacity="0.2"/>
+        <text x="60" y="119" text-anchor="middle" font-size="8" fill="#5C3D2E">00</text>
+      </svg>
+      <span style="font-size:11px; color:var(--text-muted); letter-spacing:0.08em;">CHULA UNIVERSITY JERSEY</span>
+    </div>
+  </div>
+  <div class="hero-info">
+    <p class="hero-eyebrow">Chula University × Custom Collection</p>
+    <h1 class="hero-title">The <em>Jersey</em><br>Made for You</h1>
+    <p class="hero-desc">เสื้อฟุตบอล Custom ปักชื่อ-เลข-ราศีของคุณเอง ผลิตแบบ Pre-Order ระบบตัดรอบ รับสินค้าพร้อมกัน</p>
+    <div class="divider"></div>
+    <div class="swatch-row">
+      <span class="swatch-label">สี</span>
+      <div class="swatch pink selected" title="Pink" onclick="selectColor('PINK',this)"></div>
+      <div class="swatch brown" title="Brown" onclick="selectColor('BROWN',this)"></div>
+    </div>
+    <div class="hero-price" id="priceDisplay">฿ 890</div>
+    <div class="hero-price-note">ราคารวม VAT · จัดส่งทั่วประเทศ</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">สั่งซื้อ</p>
+    <h2 class="section-title">กรอกข้อมูลสั่งซื้อ</h2>
+  </div>
+
+  <div class="order-form">
+
+    <!-- STEP 1 -->
+    <div class="form-step">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">ข้อมูล Custom บนเสื้อ</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>ชื่อที่จะปักบนเสื้อ *</label>
+            <input type="text" id="jerseyName" placeholder="เช่น SOMCHAI" maxlength="12">
+          </div>
+          <div class="field">
+            <label>หมายเลขบนเสื้อ (0–99) *</label>
+            <input type="text" id="jerseyNumber" placeholder="เช่น 10" maxlength="2">
+          </div>
+          <div class="field">
+            <label>ราศี *</label>
+            <select id="jerseyZodiac">
+              <option value="">— เลือกราศี —</option>
+              <option>เมษ (Aries)</option><option>พฤษภ (Taurus)</option>
+              <option>เมถุน (Gemini)</option><option>กรกฎ (Cancer)</option>
+              <option>สิงห์ (Leo)</option><option>กันย์ (Virgo)</option>
+              <option>ตุลย์ (Libra)</option><option>พิจิก (Scorpio)</option>
+              <option>ธนู (Sagittarius)</option><option>มังกร (Capricorn)</option>
+              <option>กุมภ์ (Aquarius)</option><option>มีน (Pisces)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ไซส์เสื้อ *</label>
+            <div class="size-picker" id="sizePicker">
+              <button class="size-btn" onclick="selectSize(this)">XS</button>
+              <button class="size-btn" onclick="selectSize(this)">S</button>
+              <button class="size-btn" onclick="selectSize(this)">M</button>
+              <button class="size-btn" onclick="selectSize(this)">L</button>
+              <button class="size-btn" onclick="selectSize(this)">XL</button>
+              <button class="size-btn" onclick="selectSize(this)">2XL</button>
+              <button class="size-btn" onclick="selectSize(this)">3XL</button>
+              <button class="size-btn" onclick="selectSize(this)">4XL</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:1rem;">
+          <label>สีเสื้อ *</label>
+          <div class="color-picker">
+            <div class="color-opt active" id="colorPink" onclick="pickColor('PINK')">
+              <div class="color-dot pink"></div><span>Pink</span>
+            </div>
+            <div class="color-opt" id="colorBrown" onclick="pickColor('BROWN')">
+              <div class="color-dot brown"></div><span>Brown</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-step">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">ข้อมูลผู้สั่ง</div>
+      </div>
+      <div class="step-body">
+        <div class="field-row">
+          <div class="field">
+            <label>ชื่อ-นามสกุล *</label>
+            <input type="text" id="custName" placeholder="ชื่อจริงเพื่อติดต่อ">
+          </div>
+          <div class="field">
+            <label>เบอร์โทรศัพท์ *</label>
+            <input type="tel" id="custPhone" placeholder="08x-xxx-xxxx">
+          </div>
+          <div class="field full">
+            <label>ที่อยู่จัดส่ง *</label>
+            <textarea id="custAddress" rows="2" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+          </div>
+          <div class="field full">
+            <label>หมายเหตุเพิ่มเติม</label>
+            <input type="text" id="custNote" placeholder="เช่น ขอกล่องพิเศษ, ส่งด่วน">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: PAYMENT -->
+    <div class="form-step" id="paymentStep">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">ชำระเงิน PromptPay</div>
+      </div>
+      <div class="step-body">
+        <div class="payment-box" id="paymentBox">
+          <p class="payment-title">สแกน QR เพื่อโอนเงิน</p>
+          <p class="payment-subtitle">กรุณาชำระเงินภายใน 24 ชั่วโมง หลังจากยืนยันออเดอร์</p>
+          <div class="qr-container">
+            <!-- PromptPay QR generated via PromptPay API / thai-qr -->
+            <img id="qrImage" src="" alt="PromptPay QR Code" style="width:180px;height:180px;">
+          </div>
+          <p class="promptpay-info" id="ppNumber">พร้อมเพย์: 0xx-xxx-xxxx</p>
+          <p class="promptpay-name">ชื่อบัญชี: [ชื่อเจ้าของบัญชี]</p>
+          <p class="promptpay-amount" id="ppAmount">฿ 890</p>
+          <p class="payment-note">
+            โอนแล้วกรุณาแนบสลิปด้านล่าง<br>
+            หมายเลขออเดอร์: <strong id="ppOrderId">—</strong>
+          </p>
+          <div class="upload-slip-area" id="slipDropArea" onclick="document.getElementById('slipInput').click()">
+            <input type="file" id="slipInput" accept="image/*" onchange="handleSlipUpload(this)">
+            <strong id="slipLabel">📎 แนบสลิปโอนเงิน</strong>
+            <p>คลิกหรือลากไฟล์รูปมาวางที่นี่</p>
+            <img id="slipPreview" src="" alt="">
+          </div>
+          <button class="confirm-pay-btn" id="confirmPayBtn" onclick="confirmPayment()" disabled>
+            ยืนยันการชำระเงิน
+          </button>
+        </div>
+        <div style="text-align:center; padding:2rem; color:var(--text-muted); font-size:13px;" id="paymentPlaceholder">
+          กรอกข้อมูลและกด "ยืนยันออเดอร์" เพื่อดู QR Code ชำระเงิน
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="submit-area">
+    <div class="submit-note">
+      กดยืนยันออเดอร์เพื่อสร้าง QR Code PromptPay<br>
+      <span style="color:var(--accent)">ชำระเงินและแนบสลิปเพื่อยืนยันออเดอร์</span>
+    </div>
+    <button class="submit-btn" onclick="submitOrder()">ยืนยันออเดอร์ →</button>
+  </div>
+</div>
+
+<!-- Success Overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">✓</div>
+  <h2 class="success-title">ออเดอร์สำเร็จ!</h2>
+  <p class="success-order-id" id="successOrderId"></p>
+  <p class="success-sub">ขอบคุณที่สั่งซื้อ ทีมงานจะตรวจสอบสลิปและยืนยันออเดอร์ผ่านทาง LINE ภายใน 24 ชั่วโมง</p>
+  <button class="success-btn" onclick="closeSuccess()">กลับหน้าหลัก</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== CONFIG — แก้ตรงนี้ =====
+  const PROMPTPAY_NUMBER = '0812345678'; // เบอร์พร้อมเพย์หรือเลขบัตร 13 หลัก
+  const PROMPTPAY_NAME = 'นาย ชุลา เจอร์ซีย์'; // ชื่อบัญชี
+  const PRICE = 890;
+  // ================================
+
+  let selectedSize = '';
+  let selectedColor = 'PINK';
+  let currentOrderId = null;
+  let orders = JSON.parse(localStorage.getItem('chulaOrders') || '[]');
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSize = btn.textContent;
+  }
+
+  function pickColor(color) {
+    selectedColor = color;
+    document.getElementById('colorPink').classList.toggle('active', color === 'PINK');
+    document.getElementById('colorBrown').classList.toggle('active', color === 'BROWN');
+  }
+
+  function selectColor(color, el) {
+    selectedColor = color;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    pickColor(color);
+  }
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isError ? ' error' : '');
+    setTimeout(() => t.className = 'toast', 2800);
+  }
+
+  // Generate PromptPay QR using promptpay-qr via CDN-friendly approach
+  function generateQR(phone, amount) {
+    // Format PromptPay payload
+    const cleaned = phone.replace(/\D/g, '');
+    const id = cleaned.length === 13 ? cleaned : '0066' + cleaned.substring(1);
+    
+    // Build EMVCo payload
+    function fmt(id, val) {
+      const len = val.length.toString().padStart(2, '0');
+      return id + len + val;
+    }
+    function crc16(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+        }
+      }
+      return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    const merchantInfo = fmt('00', 'A000000677010111') + fmt('01', id);
+    const amountStr = parseFloat(amount).toFixed(2);
+    
+    let payload = fmt('00', '01') + fmt('01', '12') + fmt('29', merchantInfo) + fmt('53', '764') + fmt('54', amountStr) + fmt('58', 'TH') + fmt('62', fmt('07', 'ChulaJersey'));
+    payload += '6304';
+    payload += crc16(payload);
+
+    return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(payload)}`;
+  }
+
+  function submitOrder() {
+    const jerseyName = document.getElementById('jerseyName').value.trim();
+    const jerseyNumber = document.getElementById('jerseyNumber').value.trim();
+    const jerseyZodiac = document.getElementById('jerseyZodiac').value;
+    const custName = document.getElementById('custName').value.trim();
+    const custPhone = document.getElementById('custPhone').value.trim();
+    const custAddress = document.getElementById('custAddress').value.trim();
+
+    if (!jerseyName || !jerseyNumber || !jerseyZodiac || !selectedSize || !custName || !custPhone || !custAddress) {
+      showToast('กรุณากรอกข้อมูลที่จำเป็นให้ครบ', true);
+      return;
+    }
+
+    const orderId = 'CU' + Date.now().toString().slice(-6);
+    currentOrderId = orderId;
+
+    const order = {
+      id: orderId,
+      date: new Date().toLocaleDateString('th-TH'),
+      timestamp: new Date().toISOString(),
+      jerseyName, jerseyNumber, jerseyZodiac,
+      size: selectedSize, color: selectedColor,
+      custName, custPhone, custAddress,
+      custNote: document.getElementById('custNote').value.trim(),
+      price: PRICE,
+      paymentStatus: 'pending',
+      slipData: null
+    };
+
+    orders.push(order);
+    localStorage.setItem('chulaOrders', JSON.stringify(orders));
+
+    // Show payment section
+    document.getElementById('paymentPlaceholder').style.display = 'none';
+    document.getElementById('paymentBox').classList.add('show');
+    document.getElementById('ppNumber').textContent = 'พร้อมเพย์: ' + PROMPTPAY_NUMBER;
+    document.getElementById('ppAmount').textContent = '฿ ' + PRICE.toLocaleString() + '.00';
+    document.getElementById('ppOrderId').textContent = orderId;
+
+    const qrUrl = generateQR(PROMPTPAY_NUMBER, PRICE);
+    document.getElementById('qrImage').src = qrUrl;
+
+    document.getElementById('paymentStep').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('สร้างออเดอร์ #' + orderId + ' แล้ว — กรุณาชำระเงิน');
+  }
+
+  function handleSlipUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const preview = document.getElementById('slipPreview');
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      document.getElementById('slipLabel').textContent = '✓ ' + file.name;
+      document.getElementById('slipDropArea').classList.add('has-file');
+      document.getElementById('confirmPayBtn').disabled = false;
+
+      // Store slip in order
+      const idx = orders.findIndex(o => o.id === currentOrderId);
+      if (idx !== -1) {
+        orders[idx].slipData = e.target.result;
+        localStorage.setItem('chulaOrders', JSON.stringify(orders));
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function confirmPayment() {
+    const idx = orders.findIndex(o => o.id === currentOrderId);
+    if (idx !== -1) {
+      orders[idx].paymentStatus = 'slip_uploaded';
+      localStorage.setItem('chulaOrders', JSON.stringify(orders));
+    }
+
+    document.getElementById('successOrderId').textContent = 'หมายเลขออเดอร์: ' + currentOrderId;
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  function closeSuccess() {
+    document.getElementById('successOverlay').classList.remove('show');
+    // Reset form
+    ['jerseyName','jerseyNumber','jerseyZodiac','custName','custPhone','custAddress','custNote'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    selectedSize = '';
+    document.getElementById('paymentBox').classList.remove('show');
+    document.getElementById('paymentPlaceholder').style.display = 'block';
+    document.getElementById('slipPreview').style.display = 'none';
+    document.getElementById('slipLabel').textContent = '📎 แนบสลิปโอนเงิน';
+    document.getElementById('slipDropArea').classList.remove('has-file');
+    document.getElementById('confirmPayBtn').disabled = true;
+    currentOrderId = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Drag & drop slip
+  const dropArea = document.getElementById('slipDropArea');
+  dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.style.borderColor = 'var(--green)'; });
+  dropArea.addEventListener('dragleave', () => { dropArea.style.borderColor = ''; });
+  dropArea.addEventListener('drop', e => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      document.getElementById('slipInput').files = dt.files;
+      handleSlipUpload(document.getElementById('slipInput'));
+    }
+  });
+</script>
+</body>
+</html>
